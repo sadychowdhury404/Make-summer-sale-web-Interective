@@ -20,6 +20,11 @@
 //THE BEST WAY OF PRACTISE
 
   let totalprice=0
+  let discountPrice=0
+  let displayEl=document.getElementById("display")
+  let totalPriceEl=document.getElementById("totalPrice")
+  let discountEl=document.getElementById("discount")
+  let totalEl=document.getElementById("total")
 
 function getUniversalData(card){
     const name=card.dataset.name
@@ -28,4 +33,21 @@ function getUniversalData(card){
    totalprice+=price
     console.log(name,price)
     console.log("Totalprice",totalprice)
+
+    let li=document.createElement("li")
+    li.classList.add("list-decimal")
+    li.innerText=name
+    displayEl.appendChild(li)
+
+    totalPriceEl.innerText=totalprice
+    totalEl.innerText=totalprice
+}
+
+function clickAndGet(){
+  let inputEl=document.getElementById("inputId").value
+  console.log(inputEl)
+  discountPrice=parseInt(totalprice*inputEl/100)
+  discountEl.innerText=discountPrice
+  totalEl.innerText=totalprice-discountPrice
+  // console.log(totalEl)
 }
